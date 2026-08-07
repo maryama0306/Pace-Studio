@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>My Last 4 Months</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose-dk:#7A4A56; --rose:#E8A9B8; --gold:#C89B6A; --cream:#FCF5EF;
+    --ink:#5B4048; --gray:#A78F95; --lgray:#ECDFE2;
+    --peach:#FBD9BC; --peach-l:#FEF3E9;
+    --blush:#F6C9D6; --blush-l:#FDEEF2;
+    --mint:#C9E9DC; --mint-l:#EEFAF5;
+    --lilac:#DECBEF; --lilac-l:#F6EFFC;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .app{max-width:480px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; position:relative;}
+  h1,h2,h3{font-family:'Playfair Display',serif; margin:0; color:var(--rose-dk);}
+  .script{font-family:'Dancing Script',cursive;}
+
+  /* ---------- Header ---------- */
+  .hero{
+    position:relative; overflow:hidden; padding:26px 20px 22px;
+    background:linear-gradient(135deg, var(--band, var(--blush)) 0%, var(--band, var(--blush)) 100%);
+    border-radius:0 0 28px 28px;
+  }
+  .hero .blob{position:absolute; border-radius:50%; background:#fff; opacity:.28;}
+  .hero .b1{width:150px; height:150px; top:-60px; right:-40px;}
+  .hero .b2{width:90px; height:90px; top:40px; right:60px; opacity:.16;}
+  .hero-eyebrow{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--rose-dk); opacity:.75; font-weight:600; position:relative; z-index:1;}
+  .hero h1{font-size:26px; margin-top:4px; position:relative; z-index:1;}
+  .hero .sub{font-family:'Dancing Script',cursive; font-size:19px; color:var(--rose-dk); opacity:.85; margin-top:2px; position:relative; z-index:1;}
+
+  /* ---------- Content ---------- */
+  .content{flex:1; padding:18px 16px 100px;}
+  .card{
+    background:#fff; border:1px solid var(--lgray); border-radius:var(--radius);
+    padding:16px 16px; margin-bottom:14px;
+  }
+  .card h3{font-size:16px; margin-bottom:10px;}
+  .label{font-size:12.5px; font-weight:600; color:var(--rose-dk); margin-bottom:6px; display:block;}
+  .muted{color:var(--gray); font-size:12.5px;}
+  input[type=text], textarea{
+    width:100%; border:1px solid var(--lgray); border-radius:10px; padding:9px 11px;
+    font-family:'Inter',sans-serif; font-size:14px; color:var(--ink); background:var(--cream);
+    resize:none;
+  }
+  textarea{min-height:90px; line-height:1.5;}
+  input[type=text]:focus, textarea:focus{outline:2px solid var(--rose); outline-offset:1px;}
+
+  .priority-row{display:flex; align-items:center; gap:8px; margin-bottom:8px;}
+  .chip-check{
+    width:20px; height:20px; border-radius:6px; border:1.5px solid var(--gold); flex:none;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; background:#fff;
+  }
+  .chip-check.on{background:var(--gold);}
+  .chip-check.on::after{content:"✓"; color:#fff; font-size:12px;}
+
+  .habit-check{
+    width:22px; height:22px; border-radius:50%; border:1.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; background:#fff; flex:none;
+  }
+  .habit-check.on{background:var(--gold);}
+  .habit-check.on::after{content:"✓"; color:#fff; font-size:12px;}
+
+  /* ---------- Day nav ---------- */
+  .day-nav{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;}
+  .day-nav button{
+    background:#fff; border:1px solid var(--lgray); border-radius:50%; width:36px; height:36px;
+    font-size:16px; color:var(--rose-dk); cursor:pointer;
+  }
+  .day-nav .date-label{text-align:center; flex:1;}
+  .day-nav .date-label .dow{font-family:'Playfair Display',serif; font-size:18px; color:var(--rose-dk);}
+  .day-nav .date-label .full{font-size:12px; color:var(--gray);}
+
+  /* ---------- Month grid ---------- */
+  .month-tabs{display:flex; gap:8px; margin-bottom:14px; overflow-x:auto;}
+  .month-tab{
+    padding:7px 14px; border-radius:999px; border:1px solid var(--lgray); background:#fff;
+    font-size:13px; font-weight:600; color:var(--gray); cursor:pointer; white-space:nowrap;
+  }
+  .month-tab.active{background:var(--band); color:var(--rose-dk); border-color:var(--band);}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:6px;}
+  .cal-dow{text-align:center; font-size:10px; color:var(--gray); font-weight:600; padding-bottom:2px;}
+  .cal-cell{
+    aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:8px;
+    font-size:12.5px; background:var(--cream); cursor:pointer; border:1px solid transparent;
+  }
+  .cal-cell.today{border-color:var(--gold); font-weight:700;}
+  .cal-cell.empty{background:transparent; cursor:default;}
+
+  .habit-table{width:100%; border-collapse:collapse; font-size:11px;}
+  .habit-table th, .habit-table td{padding:4px 2px; text-align:center;}
+  .habit-table th{color:var(--gray); font-weight:600;}
+  .habit-table td:first-child, .habit-table th:first-child{text-align:left; font-size:12px; color:var(--ink); padding-left:2px;}
+  .habit-table input[type=text]{padding:4px 6px; font-size:11px;}
+
+  /* ---------- Week grid ---------- */
+  .week-days{display:flex; flex-direction:column; gap:8px;}
+  .week-day-row{
+    display:flex; align-items:flex-start; gap:10px; padding:9px 10px; border:1px solid var(--lgray);
+    border-radius:12px; background:var(--cream);
+  }
+  .week-day-row .wd{font-family:'Playfair Display',serif; font-weight:600; font-size:13px; color:var(--rose-dk); width:44px; flex:none;}
+  .week-day-row .wd .n{display:block; font-size:11px; color:var(--gray); font-weight:400;}
+  .week-day-row input{background:#fff; flex:1;}
+
+  /* ---------- Bottom nav ---------- */
+  .tabbar{
+    position:fixed; bottom:0; left:0; right:0; max-width:480px; margin:0 auto;
+    background:#fff; border-top:1px solid var(--lgray); display:flex;
+    padding:8px 4px calc(8px + env(safe-area-inset-bottom));
+    z-index:20;
+  }
+  .tabbtn{
+    flex:1; background:none; border:none; display:flex; flex-direction:column; align-items:center;
+    gap:2px; font-size:9.5px; color:var(--gray); cursor:pointer; padding:4px 0; font-family:'Inter',sans-serif;
+  }
+  .tabbtn.active{color:var(--rose-dk); font-weight:700;}
+  .tabbtn .ic{font-size:16px;}
+
+  /* ---------- Feedback ---------- */
+  .star-row{display:flex; gap:6px; margin:6px 0 14px;}
+  .star{font-size:28px; color:var(--lgray); cursor:pointer;}
+  .star.on{color:var(--gold);}
+  .fb-item{border-bottom:1px solid var(--lgray); padding:10px 0;}
+  .fb-item:last-child{border-bottom:none;}
+  .fb-item .fb-name{font-weight:700; font-size:13px; color:var(--rose-dk);}
+  .fb-item .fb-stars{color:var(--gold); font-size:12px; margin-left:4px;}
+  .fb-item .fb-msg{font-size:13px; margin-top:3px; line-height:1.45;}
+  .fb-item .fb-date{font-size:10.5px; color:var(--gray); margin-top:3px;}
+
+  .btn{
+    background:var(--rose-dk); color:#fff; border:none; border-radius:999px; padding:11px 20px;
+    font-size:14px; font-weight:600; cursor:pointer; width:100%; font-family:'Inter',sans-serif;
+  }
+  .btn:active{opacity:.85;}
+  .btn.ghost{background:#fff; color:var(--rose-dk); border:1.5px solid var(--rose-dk);}
+
+  .savepill{
+    position:fixed; top:14px; left:50%; transform:translateX(-50%) translateY(-40px);
+    background:var(--rose-dk); color:#fff; font-size:12px; padding:6px 14px; border-radius:999px;
+    opacity:0; transition:all .35s ease; z-index:50; pointer-events:none;
+  }
+  .savepill.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .savedbadge{
+    text-align:center; font-size:11px; color:var(--rose-dk); opacity:.6; padding:2px 0 10px;
+    transition:opacity .3s ease;
+  }
+
+  .welcome{padding:40px 24px; text-align:center;}
+  .welcome .blobwrap{position:relative; height:120px; margin-bottom:10px;}
+  .welcome input[type=text]{text-align:center; margin:14px 0; max-width:260px;}
+  .quote-block{text-align:center; padding:14px 6px 4px;}
+  .quote-block .q{font-family:'Playfair Display',serif; font-style:italic; font-size:14px; color:var(--rose-dk); line-height:1.5;}
+  .quote-block .a{font-family:'Dancing Script',cursive; font-size:17px; color:var(--gold); margin-top:4px;}
+
+  .empty-hint{font-size:12.5px; color:var(--gray); text-align:center; padding:18px 8px;}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+/* ============================= CONFIG ============================= */
+const YEAR = 2026;
+const MONTHS = [9,10,11,12];
+const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DOW_SHORT = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const DOW_FULL = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const MONTH_THEME = {
+  9:  {band:"#FBD9BC", light:"#FEF3E9", name:"peach"},
+  10: {band:"#F6C9D6", light:"#FDEEF2", name:"blush"},
+  11: {band:"#C9E9DC", light:"#EEFAF5", name:"mint"},
+  12: {band:"#DECBEF", light:"#F6EFFC", name:"lilac"},
+};
+const QUOTES = [
+  ["The best way to predict the future is to create it.","Peter Drucker"],
+  ["Setting goals is the first step in turning the invisible into the visible.","Tony Robbins"],
+  ["Progress, not perfection.","Anonymous"],
+  ["Little by little, one travels far.","J.R.R. Tolkien"],
+  ["Consistency is what transforms average into excellence.","Anonymous"],
+  ["Finish the year the way you want to start the next one.","Anonymous"],
+];
+
+function pad(n){ return n<10 ? "0"+n : ""+n; }
+function dstr(y,m,d){ return y+"-"+pad(m)+"-"+pad(d); }
+function daysInMonth(y,m){ return new Date(y,m,0).getDate(); }
+function firstWeekday(y,m){ let wd = new Date(y,m-1,1).getDay(); return wd===0?6:wd-1; } // Mon=0
+function dateObj(y,m,d){ return new Date(y,m-1,d); }
+function addDays(y,m,d,n){ const dt = new Date(y,m-1,d); dt.setDate(dt.getDate()+n); return {y:dt.getFullYear(), m:dt.getMonth()+1, d:dt.getDate()}; }
+function inRange(y,m,d){ const t = new Date(y,m-1,d).getTime(); return t>=new Date(2026,8,1).getTime() && t<=new Date(2026,11,31).getTime(); }
+function clampToRange(y,m,d){ if(!inRange(y,m,d)){ return new Date(y,m-1,d).getTime() < new Date(2026,8,1).getTime() ? {y:2026,m:9,d:1} : {y:2026,m:12,d:31}; } return {y,m,d}; }
+function weekdayOf(y,m,d){ let wd = new Date(y,m-1,d).getDay(); return wd===0?6:wd-1; }
+function mondayOfWeek(y,m,d){ return addDays(y,m,d, -weekdayOf(y,m,d)); }
+function quoteFor(i){ return QUOTES[i % QUOTES.length]; }
+
+/* ============================= STATE ============================= */
+let STATE = {
+  screen: "welcome", // welcome | today | week | month | season | feedback
+  name: null,
+  today: (()=>{ const rt=new Date(); const y=rt.getFullYear(), m=rt.getMonth()+1, d=rt.getDate();
+                return clampToRange(y,m,d); })(),
+  monthTab: 9,
+};
+
+let saveTimer = null;
+let pendingFlush = null; // function to call to force-save immediately
+function pill(msg){
+  const p = document.getElementById("savepill");
+  if(!p) return;
+  p.textContent = msg || "Saved";
+  p.classList.add("show");
+  clearTimeout(pill._t);
+  pill._t = setTimeout(()=>p.classList.remove("show"), 1200);
+}
+function setSavedBadge(state){
+  const b = document.getElementById("savedBadge");
+  if(!b) return;
+  if(state==="saving"){ b.textContent = "Saving\u2026"; b.style.opacity = .6; }
+  else { b.textContent = "\u2713 All changes saved"; b.style.opacity = .6; }
+}
+
+// Storage now lives in THIS browser only (localStorage) \u2014 no account, no
+// published-artifact link needed. Data survives closing the tab/app, but it
+// is tied to this device + this browser (clearing browsing data will erase it).
+const LS_PREFIX = "planner4m:";
+async function storeGet(key, shared=false){
+  try{
+    const raw = localStorage.getItem(LS_PREFIX+key);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ return null; }
+}
+async function storeSet(key, value, shared=false){
+  try{ localStorage.setItem(LS_PREFIX+key, JSON.stringify(value)); return true; }
+  catch(e){ console.error("save failed", e); pill("Couldn't save \u2014 storage may be full"); return false; }
+}
+
+// Debounced save that can also be flushed immediately (on blur / tab close / tab switch)
+function debounceSave(fn, delay=350){
+  clearTimeout(saveTimer);
+  setSavedBadge("saving");
+  const run = async ()=>{ clearTimeout(saveTimer); pendingFlush = null; await fn(); setSavedBadge("saved"); };
+  pendingFlush = run;
+  saveTimer = setTimeout(run, delay);
+}
+function flushNow(){
+  if(pendingFlush){ const f = pendingFlush; pendingFlush = null; clearTimeout(saveTimer); f(); }
+}
+// Save immediately when the field loses focus, when the tab is hidden/closed,
+// or when the app is backgrounded on mobile \u2014 so nothing is ever left unsaved.
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="hidden") flushNow(); });
+window.addEventListener("pagehide", flushNow);
+window.addEventListener("blur", flushNow);
+
+/* ============================= INIT ============================= */
+async function init(){
+  const profile = await storeGet("profile");
+  if(profile && profile.name){
+    STATE.name = profile.name;
+    STATE.screen = "today";
+  }
+  render();
+}
+
+/* ============================= RENDER ROOT ============================= */
+function render(){
+  const app = document.getElementById("app");
+  let html = "";
+  if(STATE.screen === "welcome"){
+    html = renderWelcome();
+  } else {
+    html = renderShell();
+  }
+  app.innerHTML = html + '<div class="savepill" id="savepill">Saved</div>';
+  attachHandlers();
+}
+
+/* ============================= WELCOME ============================= */
+function renderWelcome(){
+  return `
+  <div class="welcome">
+    <div class="blobwrap">
+      <div class="hero" style="position:absolute; inset:0; border-radius:24px; --band:#E8A9B8;">
+        <div class="blob b1"></div><div class="blob b2"></div>
+      </div>
+    </div>
+    <div class="hero-eyebrow" style="position:static; color:var(--rose-dk); opacity:.8;">SEPT \u2013 DEC 2026</div>
+    <h1 style="font-size:28px; margin-top:6px;">My Last 4 Months</h1>
+    <div class="script" style="font-size:20px; color:var(--gold); margin-top:4px;">finish the year with intention</div>
+    <p class="muted" style="margin-top:18px; line-height:1.6;">A cozy little planner for the rest of ${YEAR}. Everything you write is saved right here on your phone \u2014 private to you. Use the Feedback tab anytime to send a note straight to the person who made this.</p>
+    <input type="text" id="nameInput" placeholder="What's your name?">
+    <button class="btn" id="startBtn" style="max-width:260px;">Start planning \u2728</button>
+  </div>`;
+}
+
+/* ============================= SHELL (header + content + tabbar) ============================= */
+function renderShell(){
+  const theme = STATE.screen==="month" ? MONTH_THEME[STATE.monthTab] : monthThemeForScreen();
+  const header = renderHeader(theme);
+  let body = "";
+  if(STATE.screen==="guide") body = renderGuide();
+  else if(STATE.screen==="today") body = renderToday();
+  else if(STATE.screen==="week") body = renderWeek();
+  else if(STATE.screen==="month") body = renderMonth();
+  else if(STATE.screen==="season") body = renderSeason();
+  else if(STATE.screen==="feedback") body = renderFeedback();
+
+  return `
+    ${header}
+    <div class="savedbadge" id="savedBadge">\u2713 All changes saved</div>
+    <div class="content">${body}</div>
+    ${renderTabbar()}
+  `;
+}
+
+function monthThemeForScreen(){
+  if(STATE.screen==="today") return MONTH_THEME[STATE.today.m] || MONTH_THEME[9];
+  if(STATE.screen==="week") return MONTH_THEME[mondayOfWeek(STATE.today.y,STATE.today.m,STATE.today.d).m] || MONTH_THEME[9];
+  if(STATE.screen==="guide") return {band:"#F6C9D6", light:"#FDEEF2"};
+  return {band:"#E8A9B8", light:"#FDEEF2"};
+}
+
+function renderHeader(theme){
+  let eyebrow="", title="", sub="";
+  if(STATE.screen==="today"){
+    eyebrow = MONTH_NAMES[STATE.today.m-1] + " " + STATE.today.y;
+    title = DOW_FULL[weekdayOf(STATE.today.y,STATE.today.m,STATE.today.d)];
+    sub = MONTH_NAMES[STATE.today.m-1] + " " + STATE.today.d + ", " + STATE.today.y;
+  } else if(STATE.screen==="week"){
+    const mon = mondayOfWeek(STATE.today.y,STATE.today.m,STATE.today.d);
+    const sun = addDays(mon.y,mon.m,mon.d,6);
+    eyebrow = "This Season";
+    title = "Week of " + MONTH_NAMES[mon.m-1] + " " + mon.d;
+    sub = MONTH_NAMES[mon.m-1]+" "+mon.d+" \u2013 "+MONTH_NAMES[sun.m-1]+" "+sun.d;
+  } else if(STATE.screen==="month"){
+    eyebrow = "This Season";
+    title = MONTH_NAMES[STATE.monthTab-1];
+    sub = String(YEAR);
+  } else if(STATE.screen==="season"){
+    eyebrow = "Big Picture";
+    title = "This Season";
+    sub = "September \u2013 December " + YEAR;
+  } else if(STATE.screen==="feedback"){
+    eyebrow = "Your Voice";
+    title = "Feedback";
+    sub = "Tell us how it's going";
+  } else if(STATE.screen==="guide"){
+    eyebrow = "Start Here";
+    title = "My Guide";
+    sub = "The 6 steps behind this planner";
+  }
+  return `
+  <div class="hero" style="--band:${theme.band}">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="hero-eyebrow">${eyebrow}</div>
+    <h1>${title}</h1>
+    ${sub ? `<div class="sub">${sub}</div>` : ""}
+  </div>`;
+}
+
+function renderTabbar(){
+  const tabs = [
+    {id:"guide", ic:"\u{1F4D6}", label:"Guide"},
+    {id:"today", ic:"\u2600", label:"Today"},
+    {id:"week", ic:"\u{1F4C6}", label:"Week"},
+    {id:"month", ic:"\u{1F5D3}", label:"Month"},
+    {id:"season", ic:"\u2728", label:"Season"},
+    {id:"feedback", ic:"\u{1F4AC}", label:"Feedback"},
+  ];
+  return `<div class="tabbar">
+    ${tabs.map(t=>`<button class="tabbtn ${STATE.screen===t.id?'active':''}" data-tab="${t.id}"><span class="ic">${t.ic}</span>${t.label}</button>`).join("")}
+  </div>`;
+}
+
+/* ============================= GUIDE (the 6 print steps) ============================= */
+let guideData = null;
+let guideSection = "promise"; // promise | reflect | vision | matrix | map | roadmap | checks
+async function loadGuide(){
+  guideData = await storeGet("guide") || {
+    promise:{name:"",age:"",contact:"",motto:"",closeout:""},
+    reflect:{hoped:"",standing:"",good:"",bad:"",skills:"",change:"",build:""},
+    vision:{ifwell:"",meaningful:"",letgo:"",word:""},
+    matrix:{q1:"",q2:"",q3:"",q4:""},
+    map:[{goal:"",skills:"",step:""},{goal:"",skills:"",step:""},{goal:"",skills:"",step:""}],
+    checks:{weekly:"",monthly:"",yearend:""}
+  };
+}
+const GUIDE_STEPS = [
+  {id:"promise", label:"1 \u00b7 Promise"},
+  {id:"reflect", label:"2 \u00b7 Reflect"},
+  {id:"vision", label:"3 \u00b7 Vision"},
+  {id:"matrix", label:"4 \u00b7 Matrix"},
+  {id:"map", label:"5 \u00b7 Goal Map"},
+  {id:"roadmap", label:"6 \u00b7 Roadmap"},
+  {id:"checks", label:"7 \u00b7 Check-ins"},
+];
+function renderGuide(){
+  if(!guideData){ loadGuide().then(render); return `<div class="empty-hint">Loading\u2026</div>`; }
+  const stepsNav = `<div class="month-tabs">
+    ${GUIDE_STEPS.map(s=>`<button class="month-tab ${guideSection===s.id?'active':''}" data-guidetab="${s.id}" style="${guideSection===s.id?'background:var(--rose); color:var(--rose-dk);':''}">${s.label}</button>`).join("")}
+  </div>`;
+
+  let body = "";
+  if(guideSection==="promise"){
+    const p = guideData.promise;
+    body = `
+    <div class="card">
+      <h3>Personal information</h3>
+      <span class="label">Name</span><input type="text" data-gfield="promise.name" value="${esc(p.name)}" style="margin-bottom:8px;">
+      <span class="label">Age</span><input type="text" data-gfield="promise.age" value="${esc(p.age)}" style="margin-bottom:8px;">
+      <span class="label">Phone / Email</span><input type="text" data-gfield="promise.contact" value="${esc(p.contact)}" style="margin-bottom:8px;">
+      <span class="label">Personal motto</span><input type="text" data-gfield="promise.motto" value="${esc(p.motto)}" style="margin-bottom:8px;">
+      <span class="label">How I want to close out this year</span><input type="text" data-gfield="promise.closeout" value="${esc(p.closeout)}">
+    </div>
+    <div class="card" style="border-color:var(--rose);">
+      <h3>My promise to myself</h3>
+      <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:14px; line-height:1.55; color:var(--ink);">
+        "I promise to stay consistent, to learn from setbacks, and to finish this year with the same intention I started it with. These four months are enough time to make something beautiful happen."
+      </p>
+    </div>`;
+  } else if(guideSection==="reflect"){
+    const r = guideData.reflect;
+    body = `
+    <div class="card"><h3>Step 1 \u00b7 Self-reflection</h3><p class="muted">Where do I stand, with 4 months left to work with?</p></div>
+    ${guideField("What did I hope to accomplish this year?", "reflect.hoped", r.hoped, 70)}
+    ${guideField("Where do things actually stand right now?", "reflect.standing", r.standing, 70)}
+    ${guideField("Good habits lately", "reflect.good", r.good, 60)}
+    ${guideField("Habits holding me back", "reflect.bad", r.bad, 60)}
+    ${guideField("Skills & strengths I can lean on", "reflect.skills", r.skills, 60)}
+    ${guideField("What's one thing I want to change before the year ends?", "reflect.change", r.change, 60)}
+    ${guideField("What's one skill worth building in the next 4 months?", "reflect.build", r.build, 60)}`;
+  } else if(guideSection==="vision"){
+    const v = guideData.vision;
+    body = `
+    <div class="card"><h3>Step 2 \u00b7 My vision for what's left</h3><p class="muted">What can realistically be built or changed in 4 months?</p></div>
+    ${guideField("If these 4 months go well, what will be different by Dec 31?", "vision.ifwell", v.ifwell, 70)}
+    ${guideField("What would make this stretch of the year feel meaningful?", "vision.meaningful", v.meaningful, 70)}
+    ${guideField("What am I willing to let go of to make room for this?", "vision.letgo", v.letgo, 60)}
+    ${guideField("What's my one word for this season?", "vision.word", v.word, 40)}
+    ${quoteCard("A year from now you may wish you had started today.", "Karen Lamb")}`;
+  } else if(guideSection==="matrix"){
+    const mx = guideData.matrix;
+    body = `
+    <div class="card"><h3>Step 3 \u00b7 Prioritization</h3><p class="muted">The Eisenhower Matrix</p></div>
+    <div class="card" style="background:var(--blush-l); border-color:var(--blush);">
+      <h3 style="font-size:13px;">Important & Urgent</h3>
+      <p class="muted" style="margin:0 0 6px;">Immediate actions and deadlines</p>
+      <textarea data-gfield="matrix.q1" style="min-height:70px;">${esc(mx.q1)}</textarea>
+    </div>
+    <div class="card" style="background:var(--peach-l); border-color:var(--peach);">
+      <h3 style="font-size:13px;">Important & Not Urgent</h3>
+      <p class="muted" style="margin:0 0 6px;">Long-term goals and skill development</p>
+      <textarea data-gfield="matrix.q2" style="min-height:70px;">${esc(mx.q2)}</textarea>
+    </div>
+    <div class="card" style="background:var(--peach-l); border-color:var(--peach);">
+      <h3 style="font-size:13px;">Not Important & Urgent</h3>
+      <p class="muted" style="margin:0 0 6px;">Tasks to delegate or minimize</p>
+      <textarea data-gfield="matrix.q3" style="min-height:70px;">${esc(mx.q3)}</textarea>
+    </div>
+    <div class="card" style="background:var(--blush-l); border-color:var(--blush);">
+      <h3 style="font-size:13px;">Not Important & Not Urgent</h3>
+      <p class="muted" style="margin:0 0 6px;">Distractions to avoid</p>
+      <textarea data-gfield="matrix.q4" style="min-height:70px;">${esc(mx.q4)}</textarea>
+    </div>
+    ${quoteCard("What is important is seldom urgent, and what is urgent is seldom important.", "Dwight D. Eisenhower")}`;
+  } else if(guideSection==="map"){
+    body = `
+    <div class="card"><h3>Step 4 \u00b7 Goal mapping</h3><p class="muted">Map important goals against the skills they require.</p></div>
+    ${guideData.map.map((row,i)=>`
+      <div class="card">
+        <span class="label">Goal ${i+1}</span>
+        <input type="text" data-gmap="${i}.goal" value="${esc(row.goal)}" placeholder="Goal" style="margin-bottom:8px;">
+        <span class="label">Skill(s) needed</span>
+        <input type="text" data-gmap="${i}.skills" value="${esc(row.skills)}" placeholder="Skills" style="margin-bottom:8px;">
+        <span class="label">First step</span>
+        <input type="text" data-gmap="${i}.step" value="${esc(row.step)}" placeholder="First step">
+      </div>`).join("")}
+    ${quoteCard("We are what we repeatedly do. Excellence, then, is not an act, but a habit.", "Aristotle")}`;
+  } else if(guideSection==="roadmap"){
+    const tiers = [
+      ["Season Overview","The 2-3 outcomes that define a strong finish to 2026."],
+      ["Monthly Roadmap","The theme and top 3 priorities for each remaining month."],
+      ["Weekly Roadmap","The concrete tasks that move the month forward."],
+      ["Daily To-Do List","The 1-3 actions that move today forward."],
+    ];
+    body = `
+    <div class="card"><h3>Step 5 \u00b7 My roadmap</h3><p class="muted">From this season's vision to today's to-do list.</p></div>
+    <div class="card">
+      ${tiers.map((t,i)=>`
+        <div style="display:flex; gap:12px; margin-bottom:${i<tiers.length-1?'16px':'0'};">
+          <div style="width:26px; height:26px; border-radius:50%; background:var(--rose); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; flex:none;">${i+1}</div>
+          <div>
+            <div style="font-family:'Playfair Display',serif; font-weight:700; font-size:14px; color:var(--rose-dk);">${t[0]}</div>
+            <div class="muted" style="font-size:12px; margin-top:2px;">${t[1]}</div>
+          </div>
+        </div>`).join("")}
+    </div>
+    ${quoteCard("The secret of getting ahead is getting started.", "Mark Twain")}`;
+  } else if(guideSection==="checks"){
+    const ch = guideData.checks;
+    body = `
+    <div class="card"><h3>Step 6 \u00b7 Check-ins</h3><p class="muted">Review often. Adjust kindly.</p></div>
+    ${guideField("Weekly review: what worked? what didn't? next week's focus?", "checks.weekly", ch.weekly, 70)}
+    ${guideField("Monthly review: am I on pace for a strong end to the year?", "checks.monthly", ch.monthly, 70)}
+    ${guideField("Year-end reflection: did I reach my goals? what did I learn?", "checks.yearend", ch.yearend, 70)}
+    ${quoteCard("Success is the sum of small efforts, repeated day in and day out.", "Robert Collier")}`;
+  }
+
+  return stepsNav + body;
+}
+function guideField(question, path, value, h){
+  return `<div class="card"><span class="label">${esc(question)}</span><textarea data-gfield="${path}" style="min-height:${h}px;">${esc(value||'')}</textarea></div>`;
+}
+function quoteCard(q,a){
+  return `<div class="quote-block"><div class="q">\u201C${q}\u201D</div><div class="a">${a}</div></div>`;
+}
+
+/* ============================= TODAY ============================= */
+let todayData = null;
+async function loadToday(){
+  const key = "daily:" + dstr(STATE.today.y,STATE.today.m,STATE.today.d);
+  todayData = await storeGet(key) || {p1:"",p2:"",p3:"",feel:"",morning:"",afternoon:"",evening:"",notes:"",gratitude:"",water:false,move:false,sleep:false};
+}
+function renderToday(){
+  if(!todayData){ loadToday().then(render); return `<div class="empty-hint">Loading\u2026</div>`; }
+  const qd = quoteFor(STATE.today.d + STATE.today.m);
+  return `
+  <div class="day-nav">
+    <button id="prevDay">\u2039</button>
+    <div class="date-label"><div class="dow">${DOW_FULL[weekdayOf(STATE.today.y,STATE.today.m,STATE.today.d)]}</div><div class="full">${MONTH_NAMES[STATE.today.m-1]} ${STATE.today.d}</div></div>
+    <button id="nextDay">\u203A</button>
+  </div>
+
+  <div class="card">
+    <h3>Top 3 priorities</h3>
+    ${[1,2,3].map(i=>`
+      <div class="priority-row">
+        <div class="chip-check ${todayData['p'+i+'_done']?'on':''}" data-pcheck="${i}"></div>
+        <input type="text" data-field="p${i}" value="${esc(todayData['p'+i]||'')}" placeholder="Priority ${i}">
+      </div>`).join("")}
+  </div>
+
+  <div class="card">
+    <h3>How I want to feel today</h3>
+    <input type="text" data-field="feel" value="${esc(todayData.feel||'')}" placeholder="e.g. calm, focused, light">
+  </div>
+
+  <div class="card">
+    <h3>My day</h3>
+    <span class="label">Morning</span>
+    <textarea data-field="morning" style="min-height:56px;" placeholder="Plans for the morning\u2026">${esc(todayData.morning||'')}</textarea>
+    <div style="height:10px;"></div>
+    <span class="label">Afternoon</span>
+    <textarea data-field="afternoon" style="min-height:56px;" placeholder="Plans for the afternoon\u2026">${esc(todayData.afternoon||'')}</textarea>
+    <div style="height:10px;"></div>
+    <span class="label">Evening</span>
+    <textarea data-field="evening" style="min-height:56px;" placeholder="Plans for the evening\u2026">${esc(todayData.evening||'')}</textarea>
+  </div>
+
+  <div class="card">
+    <h3>Notes \u2014 journal \u2014 brain dump</h3>
+    <textarea data-field="notes" style="min-height:120px;" placeholder="Write freely\u2026">${esc(todayData.notes||'')}</textarea>
+  </div>
+
+  <div class="card">
+    <h3>Gratitude / wins</h3>
+    <textarea data-field="gratitude" style="min-height:70px;" placeholder="What went well today\u2026">${esc(todayData.gratitude||'')}</textarea>
+    <div style="display:flex; gap:16px; margin-top:10px;">
+      ${["water","move","sleep"].map(h=>`
+        <div style="display:flex; align-items:center; gap:6px;">
+          <div class="habit-check ${todayData[h]?'on':''}" data-habit="${h}"></div>
+          <span style="font-size:12px; text-transform:capitalize;">${h==='sleep'?'Slept 7h+':h}</span>
+        </div>`).join("")}
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <div class="q">\u201C${qd[0]}\u201D</div>
+    <div class="a">${qd[1]}</div>
+  </div>
+  `;
+}
+
+/* ============================= WEEK ============================= */
+let weekData = null, weekKeyCache = null;
+async function loadWeek(){
+  const mon = mondayOfWeek(STATE.today.y,STATE.today.m,STATE.today.d);
+  weekKeyCache = "weekly:" + dstr(mon.y,mon.m,mon.d);
+  weekData = await storeGet(weekKeyCache) || {p1:"",p2:"",p3:"",days:{},reflection:""};
+}
+function renderWeek(){
+  if(!weekData){ loadWeek().then(render); return `<div class="empty-hint">Loading\u2026</div>`; }
+  const mon = mondayOfWeek(STATE.today.y,STATE.today.m,STATE.today.d);
+  const days = [...Array(7)].map((_,i)=>addDays(mon.y,mon.m,mon.d,i));
+  return `
+  <div class="card">
+    <h3>This week's top 3 priorities</h3>
+    ${[1,2,3].map(i=>`<input type="text" data-wfield="p${i}" value="${esc(weekData['p'+i]||'')}" placeholder="Priority ${i}" style="margin-bottom:8px;">`).join("")}
+  </div>
+
+  <div class="card">
+    <h3>The week</h3>
+    <div class="week-days">
+      ${days.map((d,i)=>`
+        <div class="week-day-row">
+          <div class="wd">${DOW_SHORT[i]}<span class="n">${d.m}/${d.d}</span></div>
+          <input type="text" data-wday="${dstr(d.y,d.m,d.d)}" value="${esc((weekData.days&&weekData.days[dstr(d.y,d.m,d.d)])||'')}" placeholder="Anything for this day\u2026">
+        </div>`).join("")}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Weekly reflection \u2014 wins, lessons, what's next</h3>
+    <textarea data-wfield="reflection" style="min-height:110px;" placeholder="Write freely\u2026">${esc(weekData.reflection||'')}</textarea>
+  </div>
+  `;
+}
+
+/* ============================= MONTH ============================= */
+let monthData = null, monthDataKey = null;
+async function loadMonth(){
+  monthDataKey = "monthly:" + STATE.monthTab;
+  monthData = await storeGet(monthDataKey) || {theme:"",p1:"",p2:"",p3:"",skill:"",obstacle:"",habits:["",""," "].map(()=>({name:"",days:{}})),notes:""};
+  if(!monthData.habits || monthData.habits.length===0){ monthData.habits = [{name:"",days:{}},{name:"",days:{}},{name:"",days:{}}]; }
+}
+function renderMonth(){
+  if(!monthData || monthDataKey !== "monthly:"+STATE.monthTab){ loadMonth().then(render); return `<div class="empty-hint">Loading\u2026</div>`; }
+  const y = YEAR, m = STATE.monthTab;
+  const nd = daysInMonth(y,m);
+  const fw = firstWeekday(y,m);
+  const theme = MONTH_THEME[m];
+  const cells = [];
+  for(let i=0;i<fw;i++) cells.push(`<div class="cal-cell empty"></div>`);
+  const rt = new Date();
+  for(let d=1; d<=nd; d++){
+    const isToday = rt.getFullYear()===y && (rt.getMonth()+1)===m && rt.getDate()===d;
+    cells.push(`<div class="cal-cell ${isToday?'today':''}" data-jump="${dstr(y,m,d)}" style="background:${theme.light}">${d}</div>`);
+  }
+
+  return `
+  <div class="month-tabs">
+    ${MONTHS.map(mm=>`<button class="month-tab ${mm===STATE.monthTab?'active':''}" data-monthtab="${mm}" style="${mm===STATE.monthTab?`background:${MONTH_THEME[mm].band}`:''}">${MONTH_NAMES[mm-1]}</button>`).join("")}
+  </div>
+
+  <div class="card">
+    <div class="cal-grid">
+      ${DOW_SHORT.map(d=>`<div class="cal-dow">${d[0]}</div>`).join("")}
+      ${cells.join("")}
+    </div>
+    <p class="muted" style="text-align:center; margin-top:4px;">Tap a date to open that day</p>
+  </div>
+
+  <div class="card">
+    <h3>This month's theme</h3>
+    <input type="text" data-mfield="theme" value="${esc(monthData.theme||'')}" placeholder="e.g. Rooted & rising">
+  </div>
+
+  <div class="card">
+    <h3>Top 3 priorities this month</h3>
+    ${[1,2,3].map(i=>`<input type="text" data-mfield="p${i}" value="${esc(monthData['p'+i]||'')}" placeholder="Priority ${i}" style="margin-bottom:8px;">`).join("")}
+  </div>
+
+  <div class="card">
+    <h3>Skill & focus planning</h3>
+    <span class="label">Skill to build</span>
+    <input type="text" data-mfield="skill" value="${esc(monthData.skill||'')}" style="margin-bottom:8px;">
+    <span class="label">Possible obstacle</span>
+    <input type="text" data-mfield="obstacle" value="${esc(monthData.obstacle||'')}">
+  </div>
+
+  <div class="card">
+    <h3>Habit tracker</h3>
+    ${monthData.habits.map((h,hi)=>`
+      <div style="margin-bottom:10px;">
+        <input type="text" data-habitname="${hi}" value="${esc(h.name||'')}" placeholder="Habit ${hi+1}" style="margin-bottom:6px; font-weight:600;">
+        <div style="display:flex; flex-wrap:wrap; gap:4px;">
+          ${[...Array(nd)].map((_,i)=>{const d=i+1; return `<div class="habit-check" style="width:18px; height:18px; border-radius:5px;" data-habitday="${hi}:${d}" data-on="${h.days&&h.days[d]?1:0}">${h.days&&h.days[d]?'\u2713':''}</div>`;}).join("")}
+        </div>
+      </div>`).join("")}
+  </div>
+
+  <div class="card">
+    <h3>Notes & reflection</h3>
+    <textarea data-mfield="notes" style="min-height:120px;" placeholder="What went well, what I learned, what's next\u2026">${esc(monthData.notes||'')}</textarea>
+  </div>
+  `;
+}
+
+/* ============================= SEASON ============================= */
+let seasonData = null;
+async function loadSeason(){
+  seasonData = await storeGet("season") || {g1:"",g2:"",g3:"",theme:"",journal:"",dates:"",complete:""};
+}
+function renderSeasonMiniCalendars(){
+  const rt = new Date();
+  return `<div class="card">
+    <h3>4 months at a glance</h3>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+    ${MONTHS.map(m=>{
+      const nd = daysInMonth(YEAR,m), fw = firstWeekday(YEAR,m), theme = MONTH_THEME[m];
+      let cells = "";
+      for(let i=0;i<fw;i++) cells += `<div class="cal-cell empty" style="aspect-ratio:1;"></div>`;
+      for(let d=1; d<=nd; d++){
+        const isToday = rt.getFullYear()===YEAR && (rt.getMonth()+1)===m && rt.getDate()===d;
+        cells += `<div class="cal-cell ${isToday?'today':''}" data-jump="${dstr(YEAR,m,d)}" style="background:${theme.light}; font-size:9px; aspect-ratio:1;">${d}</div>`;
+      }
+      return `<div style="border:1px solid ${theme.band}; border-radius:12px; padding:8px;">
+        <div style="text-align:center; font-family:'Playfair Display',serif; font-weight:700; font-size:12px; color:var(--rose-dk); margin-bottom:4px;">${MONTH_NAMES[m-1]}</div>
+        <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:2px;">${cells}</div>
+      </div>`;
+    }).join("")}
+    </div>
+    <p class="muted" style="text-align:center; margin-top:8px;">Tap any date to jump to that day</p>
+  </div>`;
+}
+function renderSeason(){
+  if(!seasonData){ loadSeason().then(render); return `<div class="empty-hint">Loading\u2026</div>`; }
+  return `
+  ${renderSeasonMiniCalendars()}
+
+  <div class="card">
+    <h3>My theme for these 4 months</h3>
+    <input type="text" data-sfield="theme" value="${esc(seasonData.theme||'')}" placeholder="One word or phrase">
+  </div>
+
+  <div class="card">
+    <h3>Top 3 goals for the season</h3>
+    ${[1,2,3].map(i=>`<input type="text" data-sfield="g${i}" value="${esc(seasonData['g'+i]||'')}" placeholder="Goal ${i}" style="margin-bottom:8px;">`).join("")}
+  </div>
+
+  <div class="card">
+    <h3>Key dates & deadlines</h3>
+    <textarea data-sfield="dates" style="min-height:80px;" placeholder="Anything important coming up this season\u2026">${esc(seasonData.dates||'')}</textarea>
+  </div>
+
+  <div class="card">
+    <h3>What would make this season feel complete?</h3>
+    <textarea data-sfield="complete" style="min-height:80px;">${esc(seasonData.complete||'')}</textarea>
+  </div>
+
+  <div class="card">
+    <h3>Months in this season</h3>
+    <div style="display:flex; gap:8px;">
+      ${MONTHS.map(m=>`<div style="flex:1; text-align:center; padding:12px 4px; border-radius:12px; background:${MONTH_THEME[m].light}; border:1px solid ${MONTH_THEME[m].band}; font-weight:700; font-size:12.5px; color:var(--rose-dk);">${MONTH_NAMES[m-1]}</div>`).join("")}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Season journal</h3>
+    <p class="muted" style="margin:0 0 8px;">What's on my mind, what I want to remember, anything I want to let go of.</p>
+    <textarea data-sfield="journal" style="min-height:160px;" placeholder="Write freely\u2026">${esc(seasonData.journal||'')}</textarea>
+  </div>
+  `;
+}
+
+/* ============================= FEEDBACK ============================= */
+// EDIT THIS: put the creator's WhatsApp number here (country code, digits only,
+// no + or spaces \u2014 e.g. "212612345678") so feedback goes straight to her phone
+// via a pre-filled WhatsApp message. Leave it as "" to just use the device's
+// normal share sheet (girl picks WhatsApp / Messages / email herself).
+const CREATOR_WHATSAPP = "";
+
+let fbHistory = null;
+let fbDraft = {rating:0, message:""};
+async function loadFeedback(){
+  fbHistory = await storeGet("feedback:mine") || [];
+}
+function renderFeedback(){
+  if(fbHistory===null){ loadFeedback().then(render); return `<div class="empty-hint">Loading\u2026</div>`; }
+  return `
+  <div class="card">
+    <h3>How's the planner treating you?</h3>
+    <p class="muted" style="margin:0 0 8px;">This sends straight to the person who made this planner \u2014 it isn't posted anywhere public.</p>
+    <div class="star-row" id="starRow">
+      ${[1,2,3,4,5].map(i=>`<span class="star ${fbDraft.rating>=i?'on':''}" data-star="${i}">\u2605</span>`).join("")}
+    </div>
+    <textarea id="fbMsg" placeholder="What's working? What would make it better?">${esc(fbDraft.message)}</textarea>
+    <div style="height:10px;"></div>
+    <button class="btn" id="fbSubmit">Send feedback \u{1F4AC}</button>
+  </div>
+
+  <div class="card">
+    <h3>Feedback you've sent</h3>
+    <div id="fbListWrap">
+      ${fbHistory.length===0 ? `<p class="empty-hint">Nothing sent yet.</p>` :
+        fbHistory.slice().reverse().map(f=>`
+          <div class="fb-item">
+            <span class="fb-stars">${'\u2605'.repeat(f.rating||0)}${'\u2606'.repeat(5-(f.rating||0))}</span>
+            <div class="fb-msg">${esc(f.message||'')}</div>
+            <div class="fb-date">${f.date||''}</div>
+          </div>`).join("")}
+    </div>
+  </div>
+  `;
+}
+
+/* ============================= HELPERS ============================= */
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* ============================= EVENT HANDLERS ============================= */
+function attachHandlers(){
+  const app = document.getElementById("app");
+
+  // Guide sub-tabs
+  app.querySelectorAll("[data-guidetab]").forEach(btn=>{
+    btn.onclick = ()=>{
+      guideSection = btn.getAttribute("data-guidetab");
+      render();
+    };
+  });
+  // Guide simple fields (dot-path like "promise.name")
+  app.querySelectorAll("[data-gfield]").forEach(el=>{
+    el.oninput = ()=>{
+      const [sec, key] = el.getAttribute("data-gfield").split(".");
+      guideData[sec][key] = el.value;
+      debounceSave(async ()=>{ await storeSet("guide", guideData); pill(); });
+    };
+    el.onblur = flushNow;
+  });
+  // Guide goal-map fields (index.field like "0.goal")
+  app.querySelectorAll("[data-gmap]").forEach(el=>{
+    el.oninput = ()=>{
+      const [idx, key] = el.getAttribute("data-gmap").split(".");
+      guideData.map[parseInt(idx)][key] = el.value;
+      debounceSave(async ()=>{ await storeSet("guide", guideData); pill(); });
+    };
+    el.onblur = flushNow;
+  });
+
+  // Welcome
+  const startBtn = document.getElementById("startBtn");
+  if(startBtn){
+    startBtn.onclick = async ()=>{
+      const val = document.getElementById("nameInput").value.trim();
+      STATE.name = val || "Friend";
+      await storeSet("profile", {name: STATE.name});
+      STATE.screen = "guide";
+      render();
+    };
+  }
+
+  // Tabbar
+  app.querySelectorAll("[data-tab]").forEach(btn=>{
+    btn.onclick = ()=>{
+      STATE.screen = btn.getAttribute("data-tab");
+      if(STATE.screen==="week") weekData=null;
+      if(STATE.screen==="season") seasonData=null;
+      if(STATE.screen==="feedback"){ fbHistory=null; }
+      render();
+    };
+  });
+
+  // Today nav
+  const prevDay = document.getElementById("prevDay");
+  const nextDay = document.getElementById("nextDay");
+  if(prevDay) prevDay.onclick = ()=>{ const nd=addDays(STATE.today.y,STATE.today.m,STATE.today.d,-1); if(inRange(nd.y,nd.m,nd.d)){ STATE.today=nd; todayData=null; render(); } };
+  if(nextDay) nextDay.onclick = ()=>{ const nd=addDays(STATE.today.y,STATE.today.m,STATE.today.d,1); if(inRange(nd.y,nd.m,nd.d)){ STATE.today=nd; todayData=null; render(); } };
+
+  // Today fields
+  app.querySelectorAll("[data-field]").forEach(el=>{
+    el.oninput = ()=>{
+      const f = el.getAttribute("data-field");
+      todayData[f] = el.value;
+      debounceSave(async ()=>{
+        await storeSet("daily:"+dstr(STATE.today.y,STATE.today.m,STATE.today.d), todayData);
+        pill();
+      });
+    };
+    el.onblur = flushNow;
+  });
+  app.querySelectorAll("[data-pcheck]").forEach(el=>{
+    el.onclick = async ()=>{
+      const i = el.getAttribute("data-pcheck");
+      todayData["p"+i+"_done"] = !todayData["p"+i+"_done"];
+      await storeSet("daily:"+dstr(STATE.today.y,STATE.today.m,STATE.today.d), todayData);
+      render();
+    };
+  });
+  app.querySelectorAll("[data-habit]").forEach(el=>{
+    el.onclick = async ()=>{
+      const h = el.getAttribute("data-habit");
+      todayData[h] = !todayData[h];
+      await storeSet("daily:"+dstr(STATE.today.y,STATE.today.m,STATE.today.d), todayData);
+      render();
+    };
+  });
+
+  // Week fields
+  app.querySelectorAll("[data-wfield]").forEach(el=>{
+    el.oninput = ()=>{
+      const f = el.getAttribute("data-wfield");
+      weekData[f] = el.value;
+      debounceSave(async ()=>{ await storeSet(weekKeyCache, weekData); pill(); });
+    };
+    el.onblur = flushNow;
+  });
+  app.querySelectorAll("[data-wday]").forEach(el=>{
+    el.oninput = ()=>{
+      const k = el.getAttribute("data-wday");
+      weekData.days = weekData.days || {};
+      weekData.days[k] = el.value;
+      debounceSave(async ()=>{ await storeSet(weekKeyCache, weekData); pill(); });
+    };
+    el.onblur = flushNow;
+  });
+
+  // Month tabs
+  app.querySelectorAll("[data-monthtab]").forEach(btn=>{
+    btn.onclick = ()=>{
+      STATE.monthTab = parseInt(btn.getAttribute("data-monthtab"));
+      monthData = null;
+      render();
+    };
+  });
+  app.querySelectorAll("[data-jump]").forEach(el=>{
+    el.onclick = ()=>{
+      const [y,m,d] = el.getAttribute("data-jump").split("-").map(Number);
+      STATE.today = {y,m,d};
+      todayData = null;
+      STATE.screen = "today";
+      render();
+    };
+  });
+  app.querySelectorAll("[data-mfield]").forEach(el=>{
+    el.oninput = ()=>{
+      const f = el.getAttribute("data-mfield");
+      monthData[f] = el.value;
+      debounceSave(async ()=>{ await storeSet(monthDataKey, monthData); pill(); });
+    };
+    el.onblur = flushNow;
+  });
+  app.querySelectorAll("[data-habitname]").forEach(el=>{
+    el.oninput = ()=>{
+      const hi = parseInt(el.getAttribute("data-habitname"));
+      monthData.habits[hi].name = el.value;
+      debounceSave(async ()=>{ await storeSet(monthDataKey, monthData); pill(); });
+    };
+    el.onblur = flushNow;
+  });
+  app.querySelectorAll("[data-habitday]").forEach(el=>{
+    el.onclick = async ()=>{
+      const [hi,d] = el.getAttribute("data-habitday").split(":");
+      const hIdx = parseInt(hi);
+      monthData.habits[hIdx].days = monthData.habits[hIdx].days || {};
+      monthData.habits[hIdx].days[d] = !monthData.habits[hIdx].days[d];
+      await storeSet(monthDataKey, monthData);
+      render();
+    };
+  });
+
+  // Season fields
+  app.querySelectorAll("[data-sfield]").forEach(el=>{
+    el.oninput = ()=>{
+      const f = el.getAttribute("data-sfield");
+      seasonData[f] = el.value;
+      debounceSave(async ()=>{ await storeSet("season", seasonData); pill(); });
+    };
+    el.onblur = flushNow;
+  });
+
+  // Feedback
+  app.querySelectorAll("[data-star]").forEach(el=>{
+    el.onclick = ()=>{
+      fbDraft.rating = parseInt(el.getAttribute("data-star"));
+      render();
+    };
+  });
+  const fbMsg = document.getElementById("fbMsg");
+  if(fbMsg) fbMsg.oninput = ()=>{ fbDraft.message = fbMsg.value; };
+  const fbSubmit = document.getElementById("fbSubmit");
+  if(fbSubmit){
+    fbSubmit.onclick = async ()=>{
+      if(!fbDraft.message.trim() && !fbDraft.rating){ return; }
+      const entry = {
+        name: STATE.name || "Anonymous",
+        rating: fbDraft.rating,
+        message: fbDraft.message.trim(),
+        date: new Date().toISOString().slice(0,10)
+      };
+      // Keep a local copy just so she can see what she's sent before
+      const current = await storeGet("feedback:mine") || [];
+      current.push(entry);
+      await storeSet("feedback:mine", current);
+      fbHistory = current;
+
+      const stars = "\u2605".repeat(entry.rating) + "\u2606".repeat(5-entry.rating);
+      const text = `Planner feedback from ${entry.name}\n${stars}\n${entry.message}`;
+
+      if(CREATOR_WHATSAPP){
+        window.open("https://wa.me/"+CREATOR_WHATSAPP+"?text="+encodeURIComponent(text), "_blank");
+      } else if(navigator.share){
+        try{ await navigator.share({title:"Planner Feedback", text}); }
+        catch(e){ /* she cancelled the share sheet \u2014 that's fine */ }
+      } else if(navigator.clipboard){
+        try{ await navigator.clipboard.writeText(text); pill("Copied \u2014 paste it in a message to send \u{1F49B}"); }
+        catch(e){ /* ignore */ }
+      }
+
+      fbDraft = {rating:0, message:""};
+      render();
+      if(CREATOR_WHATSAPP || navigator.share) pill("Thank you! \u{1F49B}");
+    };
+  }
+}
+
+init();
+</script>
+</body>
+</html>
